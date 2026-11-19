@@ -69,6 +69,33 @@ The **Shopper preview** next to the settings shows the chat as shoppers will see
 
 ---
 
+## Shopping in the Chat
+
+Products the assistant recommends appear as cards under its answer. Each card shows the image, name and price, and links to the product page.
+
+### Add to Cart
+
+**Add to Cart** adds the product to your BigCommerce cart without leaving the page. The card then shows **Added ✓ · View cart**, and the cart count in your theme's header updates. The button follows your **Show add to cart button** setting in [Settings › Products](09-settings.md#product-display-settings) and is hidden for products that are out of stock or cannot be purchased.
+
+If the shopper asks in words, for example *"add the red M to my cart"* or *"add 3 of these to my cart"*, the assistant shows an **Add to your cart?** card with the chosen options and quantity. **Nothing is added until the shopper clicks Add to Cart.**
+
+### Options
+
+When a product has options (size, color and so on):
+
+- Values the shopper mentioned are selected for them, for example *"oval pool, large"* selects **Large**.
+- The remaining values show as buttons on the card, so the shopper can finish choosing in the chat. Values that are out of stock look faded.
+- Once every option is chosen, the card shows that combination's price and **Add to Cart**. If the combination is unavailable, the card says so.
+- If the shopper asks the assistant to choose for them (*"pick one for my 15x30 yard"*), the suggested values are marked **Suggested** with a short reason. The shopper can change them and still clicks Add to Cart themselves.
+- *"The cheapest one"* or *"any color in stock"* picks the matching combination for the shopper. The cheapest pick is skipped when prices are hidden, for customer groups and for other currencies.
+- If the shopper changes the options of a product already added from the chat, the card asks **Replace the one in your cart?** Replace swaps only the item the chat added; **Add another** keeps both.
+
+### Choose Options
+
+Some products can't be completed in the chat: products that need personal input (for example an engraving text or a required checkbox), and products with more than 4 options. Their card shows **Choose Options**, which opens the product page with the options the shopper already chose preselected (this works with themes based on Cornerstone). The shopper fills in the rest and uses your theme's Add to Cart.
+
+---
+
 ## Message Limits
 
 Optionally lower how many messages the assistant accepts on this channel:
@@ -83,5 +110,7 @@ You can only go below the limits set by the app.
 ## Good to Know
 
 - Answers are written by AI and can be wrong. The chat window always shows *"AI-generated answers may be inaccurate. Please check the product page before buying."*
-- The assistant only answers from your catalog: product names, prices, descriptions, SKUs and stock status. It does not see orders, carts or customer accounts.
+- The assistant only answers from your catalog: product names, prices, descriptions, options, SKUs and stock status. It does not see orders, carts or customer accounts.
+- The price shown for a chosen combination is the catalog price. On stores that show prices including tax it may differ from the price on the product page.
+- A theme whose header cart count uses its own markup updates the count on the next page load.
 - See our [Privacy Policy](https://papathemes.com/privacy-policy/) for what the assistant processes and how long it is kept.
