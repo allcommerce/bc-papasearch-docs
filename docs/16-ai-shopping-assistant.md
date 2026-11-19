@@ -47,7 +47,7 @@ When your monthly tokens run out, the assistant can keep answering through the *
 - Turn it on with the switch in **Plans & Pricing › Add-ons**. Click **Manage in Pricing › Add-ons** on the AI page to get there.
 - **Price:** $0.75 per 1M tokens, charged to your wallet in blocks of 1M tokens as they are used.
 - **Monthly Limit:** the most the add-on can cost in one billing cycle (default $10). When the next block would go over the limit, the assistant stops answering until your next cycle or until you raise the limit. Set it to 0 to stop pay-as-you-go without turning the add-on off.
-- If your wallet balance is too low for a block, the charge is tried again the next hour. [Top up your wallet](10-plans-pricing.md#wallet-management) to keep it going.
+- **Wallet:** pay-as-you-go needs enough wallet balance for the usage not charged yet plus one more 1M-token block ($0.75). When the balance is lower, the assistant stops answering until you [top up your wallet](10-plans-pricing.md#wallet-management) on the Plans & Pricing page.
 - Usage and cost start again at 0 each billing cycle.
 
 ---
