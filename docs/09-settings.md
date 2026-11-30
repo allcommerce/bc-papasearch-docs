@@ -250,6 +250,10 @@ Search suggestions in the search box keep working in every case; only **Disable 
 
 ---
 
+## AI Shopping Assistant Section
+
+The AI Shopping Assistant now has its own page: click **AI Shopping Assistant** on the Dashboard. See [AI Shopping Assistant](16-ai-shopping-assistant.md).
+
 ## Indexing Section
 
 ### Semantic Search
