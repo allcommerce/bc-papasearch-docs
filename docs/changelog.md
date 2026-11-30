@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [1.18.0] - YYYY-MM-DD
+## [1.18.0] - 2026-11-30
 
 ### Added
 
@@ -14,6 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Choose options and add to cart in the chat.** Product cards in the AI chat let shoppers pick size, color and other options, add the right item to the cart without leaving the page, and change it later with **Replace**. Shoppers can ask for the cheapest combination, ask the assistant to suggest options, or state a quantity; nothing is added until they click Add to Cart. Products that need personal input open the product page with the chosen options preselected. See [Shopping in the Chat](16-ai-shopping-assistant.md#shopping-in-the-chat).
 - **AI Token Add-on.** When your plan's monthly AI tokens run out, the assistant can keep answering on pay-as-you-go: $0.75 per 1M tokens, charged to your wallet like the other add-ons and capped by a Monthly Limit you set in **Plans & Pricing › Add-ons**.
 - **AI usage statistics.** AI messages and tokens now appear in **Usage Statistics**, on the Dashboard under **This month's usage**, and month by month on the AI Shopping Assistant page.
+
+### Improved
+
+- **Quick search that fits your theme.** The search pop-up now opens right under your theme's search box, keeps the same width while shoppers type, and takes its accent color and rounded corners from your theme. On phones it opens as a full-screen panel with a **Close** button. Shoppers can move through suggestions with the keyboard, and screen readers announce them. The **Ask AI** icon inside the search box is now sized and colored to match your theme's search icon.
+- **Works better with PapaThemes themes.** Search, filters, the cart count and the AI chat now behave correctly on Chiara, Eyeva, Kitchenary, MoonCat, Supermarket and Dinosaur, including search boxes that open from an icon and filters in full-width layouts.
+
+### Fixed
+
+- **Prices show the shopper's currency symbol.** On stores with more than one currency, prices in search results, the price filter, quick search and the AI chat now use the symbol and format of the currency the shopper picked (for example ₫ instead of $), and the price filter works in every currency. PapaSearch now keeps your currencies in sync when you install the app or reinstall the storefront script.
+- **The AI chat respects minimum and maximum order quantities.** Add to Cart in the chat starts at the product's minimum quantity and never goes above its maximum, so BigCommerce no longer rejects the item.
 
 ## [1.17.0] - 2026-11-09
 
