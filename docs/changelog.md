@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-12-01
+
+### Fixed
+
+- **Products priced on their variants show their real price.** Products whose price is set only on their options (the product price in BigCommerce is $0) showed $0.00 in search results, quick search and the AI chat. They now show the price range of their options, like your theme does — for example **$219.00 - $409.51** — and the price filter and price sorting use the lowest option price.
+- **Clear All keeps your default filters.** Clicking **Clear All** removes the shopper's own selections but keeps the filters you set as selected by default, such as **In stock**, so the results go back to what shoppers see when they open the page. The button only appears when there is something to clear.
+- **No more price filter that cannot filter.** The price filter is hidden when every product in the results has the same price or no price, instead of showing a range like $0 – $1,000.
+- **Complete AI chat answers.** The AI chat no longer cuts a product's reason off in the middle of a word, and an answer that mentions a price it cannot confirm now keeps the rest of its sentences instead of being replaced by a generic reply.
+
 ## [1.18.0] - 2026-11-30
 
 ### Added
