@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-01
+
+### Added
+
+- **Trustpilot product ratings.** If your store uses the Trustpilot app, PapaSearch can show each product's Trustpilot stars and review count on search, category and brand results and in quick search, using Trustpilot's own widget. Turn it on in **Settings → Products → Trustpilot product rating**; products without Trustpilot reviews show no rating. The Rating filter and Top rated sort keep using your BigCommerce reviews.
+
 ## [1.18.1] - 2026-12-01
 
 ### Fixed
