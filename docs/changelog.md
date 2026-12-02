@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-02
+
+### Added
+
+- **Two products per row on phones.** Turn on **Settings → Products → Layout → Show two products per row on mobile** to show search, category and brand results in two columns on phones instead of one. Cards are made more compact and product descriptions are hidden in this layout. It is off by default, so nothing changes until you turn it on.
+
+### Fixed
+
+- **Trustpilot review summary opens in full.** Clicking a product's Trustpilot review count now opens the full rating summary above the card, instead of being cut off or hidden behind the **Add to Cart** button. On the two-column phone layout the stars and review count stay on one line.
+
 ## [1.19.0] - 2026-12-01
 
 ### Added
