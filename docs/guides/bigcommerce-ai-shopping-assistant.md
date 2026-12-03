@@ -89,4 +89,4 @@ Prices in the chat use the symbol and format of the currency the shopper picked.
 
 Yes. Lower **Messages per shopper per 10 minutes** and **Messages per store per hour** on the AI Shopping Assistant page, and cap pay-as-you-go spending with the add-on's **Monthly Limit**.
 
-**Read next:** [Chapter 16: AI Shopping Assistant](../16-ai-shopping-assistant.md) for every setting, and [Chapter 10: Plans & Pricing](../10-plans-pricing.md) for add-ons and the wallet.
+**Read next:** [Chapter 16: AI Shopping Assistant](../16-ai-shopping-assistant.md) for every setting, and [Chapter 10: Plans & Pricing](../10-plans-pricing.md) for add-ons and the wallet. All four videos are in one playlist: [PapaSearch AI Shopping Assistant for BigCommerce](https://www.youtube.com/playlist?list=PLYXAJm7ZU2Q4).
