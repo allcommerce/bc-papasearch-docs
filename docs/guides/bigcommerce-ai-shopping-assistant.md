@@ -14,10 +14,8 @@ The PapaSearch AI Shopping Assistant adds an **Ask AI** button to your storefron
 The full reference is [Chapter 16: AI Shopping Assistant](../16-ai-shopping-assistant.md).
 
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1rem 0;">
-  <iframe src="https://www.youtube.com/embed/YK0k4amc4Bg" title="AI Shopping Assistant for BigCommerce: shoppers ask, compare and add to cart" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+  <iframe src="https://www.youtube.com/embed/kZAKWMmQL-A" title="AI Shopping Assistant for BigCommerce: full shopper walkthrough" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
 </div>
-
-<!-- VIDEO: full shopping demo (YouTube ID tbd, replaces the 45 s promo above) -->
 
 ## What shoppers can do
 
@@ -50,7 +48,9 @@ The assistant is included in the AI plans: Starter AI, Growth AI, Scale AI and U
 
 Turn the switch off at any time to remove the Ask AI button.
 
-<!-- VIDEO: merchant setup (YouTube ID tbd) -->
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1rem 0;">
+  <iframe src="https://www.youtube.com/embed/sTtHPNm4MsI" title="Set up the AI Shopping Assistant on BigCommerce: tokens, pay-as-you-go and limits" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+</div>
 
 ## What it costs
 
