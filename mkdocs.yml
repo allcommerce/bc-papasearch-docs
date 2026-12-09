@@ -90,7 +90,7 @@ plugins:
 # Customization
 extra:
   # Banner đồng ý cookie, chỉ hiện ở US/CA/UK/AU (overrides/partials/javascripts/consent.html).
-  # Google Ads: Consent Mode v2, "granted" khi khoá "google" được chấp nhận.
+  # Google Ads: Consent Mode v2 basic, gtag.js chỉ nạp khi khoá "google" được chấp nhận.
   # Meta Pixel (assets/javascripts/meta-pixel.js) chỉ nạp khi khoá "meta" được chấp nhận.
   consent:
     title: Cookie consent

@@ -3,8 +3,8 @@
   1. Chỉ hiện banner và nạp thẻ quảng cáo cho người xem ở US/CA/UK/AU (đoán theo múi giờ trình duyệt,
      cùng cách product3dar-docs#4 dùng; không gọi dịch vụ geo-IP bên ngoài). Múi giờ không nhận ra ⇒ coi là
      ngoài vùng ⇒ không thẻ nào chạy.
-  2. Google Ads (gtag AW-18590867349) với Consent Mode v2: cả 4 tín hiệu "denied" trước khi gtag.js nạp,
-     chỉ chuyển "granted" khi khoá "google" được chấp nhận trong banner.
+  2. Google Ads (gtag AW-18590867349), Consent Mode v2 chế độ BASIC: gtag.js chỉ nạp SAU khi khoá "google"
+     được chấp nhận, rồi mới đặt 4 tín hiệu "granted" và config. Chưa chọn hoặc Reject ⇒ không request Google nào.
   Phần còn lại giữ đúng logic gốc của Material (lưu __consent, reload sau khi chọn).
   meta-pixel.js đọc window.__papaTagsRegion để không nạp Pixel ngoài vùng.
 -#}
@@ -39,26 +39,18 @@
   window.__papaTagsRegion = inRegion;
   if (!inRegion) return;
 
+  // Consent Mode BASIC: chưa bấm Accept "Google Ads" thì không gửi gì tới Google (không nạp gtag.js, không ping).
   var consent = __md_get("__consent") || {};
+  if (!consent.google) return;
 
-  // Consent Mode v2: mặc định từ chối, phải đặt TRƯỚC khi gtag.js nạp.
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-    wait_for_update: 500
+    ad_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "granted",
+    analytics_storage: "granted"
   });
-  if (consent.google) {
-    gtag("consent", "update", {
-      ad_storage: "granted",
-      ad_user_data: "granted",
-      ad_personalization: "granted",
-      analytics_storage: "granted"
-    });
-  }
   gtag("js", new Date());
   gtag("config", "AW-18590867349");
   var s = document.createElement("script");
