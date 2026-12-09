@@ -9,7 +9,9 @@ repo_url: https://github.com/allcommerce/bc-papasearch-docs
 edit_uri: edit/main/docs/
 
 # Copyright
-copyright: Copyright &copy; 2025 PapaThemes
+copyright: >
+  Copyright &copy; 2025 PapaThemes –
+  <a href="#__consent">Change cookie settings</a>
 
 # Development server settings
 dev_addr: '127.0.0.1:8000'
@@ -86,9 +88,22 @@ plugins:
 
 # Customization
 extra:
-  analytics:
-    provider: google
-    property: ''
+  # Banner đồng ý cookie. Meta Pixel (assets/javascripts/meta-pixel.js) chỉ nạp khi khoá "meta" được chấp nhận.
+  consent:
+    title: Cookie consent
+    description: >-
+      With your consent, we use the Meta Pixel to see which pages of this guide are
+      useful and to show you relevant PapaThemes ads on Facebook and Instagram.
+      You can change this at any time from the link at the bottom of the page.
+      Read our <a href="https://papathemes.com/privacy-policy/">Privacy Policy</a>.
+    cookies:
+      meta:
+        name: Meta Pixel
+        checked: true
+    actions:
+      - accept
+      - reject
+      - manage
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/papathemes
@@ -189,3 +204,4 @@ extra_css:
 # Custom JavaScript
 extra_javascript:
   - assets/javascripts/extra.js
+  - assets/javascripts/meta-pixel.js
