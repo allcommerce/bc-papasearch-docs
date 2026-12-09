@@ -40,12 +40,20 @@
   if (!inRegion) return;
 
   // Consent Mode BASIC: chưa bấm Accept "Google Ads" thì không gửi gì tới Google (không nạp gtag.js, không ping).
+  // Chỉ tin khoá "google" của lựa chọn lưu bởi banner hiện tại (cùng __papaConsentVersion với script bên dưới).
   var consent = __md_get("__consent") || {};
-  if (!consent.google) return;
+  if (!consent.google || __md_get("__papaConsentVersion") !== 2) return;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
+  // Chuẩn Consent Mode v2: default denied rồi update granted, để mọi thẻ Google sau này thấy đúng chuỗi trạng thái.
   gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied"
+  });
+  gtag("consent", "update", {
     ad_storage: "granted",
     ad_user_data: "granted",
     ad_personalization: "granted",
