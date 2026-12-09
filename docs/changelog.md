@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.20.1] - 2026-12-09
+
+### Fixed
+
+- **Accurate quota notices on the Dashboard.** When a store goes over its monthly search quota, the Dashboard now shows how much has been used — for example **224,236 / 100,000** — and confirms that search keeps working, instead of saying search requests will be blocked. You can close the notice.
+- **Upgrade links in quota notices open the plan page.** Clicking **View plans** or **Upgrade now** in a quota notice opens **Plans & Pricing** in the app, instead of showing "Authentication token not found".
+
 ## [1.20.0] - 2026-12-02
 
 ### Added
