@@ -12,7 +12,8 @@
     }
   }
 
-  if (!hasConsent()) return;
+  // Ngoài US/CA/UK/AU (xem overrides/partials/javascripts/consent.html) thì không nạp gì.
+  if (window.__papaTagsRegion !== true || !hasConsent()) return;
 
   /* eslint-disable */
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?

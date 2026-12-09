@@ -1,0 +1,71 @@
+{#-
+  Ghi đè partials/javascripts/consent.html của Material 9.6 để:
+  1. Chỉ hiện banner và nạp thẻ quảng cáo cho người xem ở US/CA/UK/AU (đoán theo múi giờ trình duyệt,
+     cùng cách product3dar-docs#4 dùng; không gọi dịch vụ geo-IP bên ngoài). Múi giờ không nhận ra ⇒ coi là
+     ngoài vùng ⇒ không thẻ nào chạy.
+  2. Google Ads (gtag AW-18590867349) với Consent Mode v2: cả 4 tín hiệu "denied" trước khi gtag.js nạp,
+     chỉ chuyển "granted" khi khoá "google" được chấp nhận trong banner.
+  Phần còn lại giữ đúng logic gốc của Material (lưu __consent, reload sau khi chọn).
+  meta-pixel.js đọc window.__papaTagsRegion để không nạp Pixel ngoài vùng.
+-#}
+<script>
+(function () {
+  var tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var exact = [
+    // UK
+    "Europe/London", "Europe/Belfast", "GB", "GB-Eire",
+    // US (ngoài America/* lục địa)
+    "Pacific/Honolulu", "Pacific/Johnston",
+    // AU
+    "Antarctica/Macquarie",
+    // US lục địa + Alaska
+    "America/New_York", "America/Detroit", "America/Chicago", "America/Menominee", "America/Denver",
+    "America/Boise", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "America/Juneau",
+    "America/Sitka", "America/Metlakatla", "America/Yakutat", "America/Nome", "America/Adak",
+    "America/Fort_Wayne", "America/Indianapolis", "America/Louisville", "America/Knox_IN",
+    "America/Shiprock", "America/Atka",
+    // CA
+    "America/St_Johns", "America/Halifax", "America/Glace_Bay", "America/Moncton", "America/Goose_Bay",
+    "America/Toronto", "America/Montreal", "America/Nipigon", "America/Thunder_Bay", "America/Iqaluit",
+    "America/Pangnirtung", "America/Atikokan", "America/Coral_Harbour", "America/Winnipeg",
+    "America/Rainy_River", "America/Resolute", "America/Rankin_Inlet", "America/Regina",
+    "America/Swift_Current", "America/Edmonton", "America/Cambridge_Bay", "America/Yellowknife",
+    "America/Inuvik", "America/Creston", "America/Dawson_Creek", "America/Fort_Nelson",
+    "America/Whitehorse", "America/Dawson", "America/Vancouver", "America/Blanc-Sablon"
+  ];
+  var prefixes = ["Australia/", "US/", "Canada/", "America/Indiana/", "America/Kentucky/", "America/North_Dakota/"];
+  var inRegion = exact.indexOf(tz) !== -1 || prefixes.some(function (p) { return tz.indexOf(p) === 0; });
+  window.__papaTagsRegion = inRegion;
+  if (!inRegion) return;
+
+  var consent = __md_get("__consent") || {};
+
+  // Consent Mode v2: mặc định từ chối, phải đặt TRƯỚC khi gtag.js nạp.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    wait_for_update: 500
+  });
+  if (consent.google) {
+    gtag("consent", "update", {
+      ad_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted",
+      analytics_storage: "granted"
+    });
+  }
+  gtag("js", new Date());
+  gtag("config", "AW-18590867349");
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=AW-18590867349";
+  document.head.appendChild(s);
+})();
+</script>
+{#- Logic gốc của Material, chỉ thêm điều kiện window.__papaTagsRegion trước khi tự mở banner. -#}
+<script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&window.__papaTagsRegion&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
