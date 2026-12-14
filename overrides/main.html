@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{#-
+  Google Ads (AW-18590867349), Consent Mode v2 theo vùng, không có banner cookie:
+  - Mặc định granted; EEA + UK + CH mặc định denied (region), chờ cập nhật tối đa 500 ms.
+  - Trình duyệt bật Global Privacy Control ⇒ tắt 3 tín hiệu quảng cáo.
+  Stub dataLayer/gtag phải có trước các lệnh consent, và consent phải đứng trước config.
+-#}
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+    if(navigator.globalPrivacyControl){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}
+    gtag('js',new Date()); gtag('config','AW-18590867349');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18590867349"></script>
+{% endblock %}
+
+{#-
+  navigation.instant đổi trang không tải lại ⇒ config trong <head> chỉ đếm trang đầu.
+  document$ của Material phát mỗi lần đổi trang (kể cả lần đầu, đã được config đếm) ⇒ bỏ lần đầu, gửi page_view các lần sau.
+-#}
+{% block scripts %}
+  {{ super() }}
+  <script>
+    (function () {
+      if (!window.document$ || typeof window.document$.subscribe !== 'function') return;
+      var first = true;
+      window.document$.subscribe(function () {
+        if (first) { first = false; return; }
+        gtag('event', 'page_view', {
+          send_to: 'AW-18590867349',
+          page_location: location.href,
+          page_title: document.title
+        });
+      });
+    })();
+  </script>
+{% endblock %}
