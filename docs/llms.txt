@@ -1,0 +1,39 @@
+# PapaSearch User Guide
+
+> PapaSearch is a search and filter app for BigCommerce by PapaThemes: semantic and keyword product search, faceted filters, Year / Make / Model fitment, merchandising rules (pin, boost, bury, hide) and an AI Shopping Assistant. This site is the merchant user guide.
+
+## Getting started
+
+- [Installation & Setup](https://docs.search.papathemes.com/01-installation-setup/): install the app, add the storefront script, run the first product index
+- [Dashboard Overview](https://docs.search.papathemes.com/02-dashboard/): usage, quota and status at a glance
+
+## Core features
+
+- [Product Index Management](https://docs.search.papathemes.com/03-product-indexes/): create, sync and rebuild product indexes per channel
+- [Filter Customization](https://docs.search.papathemes.com/04-customize-filters/): choose which filters show and in what order
+- [Edit Filters](https://docs.search.papathemes.com/05-edit-filters/): filter display types, labels and values
+- [Keywords Management](https://docs.search.papathemes.com/06-keywords/): synonyms and keyword redirects
+- [User Search Analytics](https://docs.search.papathemes.com/07-user-search-keywords/): what shoppers search for, including zero-result searches
+- [Cache Manager](https://docs.search.papathemes.com/08-cache-manager/): clear cached search results
+- [Vehicle Fitment](https://docs.search.papathemes.com/14-vehicle-fitment/): Year / Make / Model parts finder
+- [Merchandising](https://docs.search.papathemes.com/15-merchandising/): pin, boost, bury and hide products in search and category results
+- [AI Shopping Assistant](https://docs.search.papathemes.com/16-ai-shopping-assistant/): Ask AI chat in the search box
+
+## Configuration and billing
+
+- [Settings](https://docs.search.papathemes.com/09-settings/): storefront, search and indexing settings
+- [Plans & Pricing](https://docs.search.papathemes.com/10-plans-pricing/): plans, limits and add-ons
+- [Billing Information](https://docs.search.papathemes.com/11-billing-information/): payment method and invoices
+- [Order History](https://docs.search.papathemes.com/12-order-history/): past charges
+- [Troubleshooting](https://docs.search.papathemes.com/13-support-troubleshooting/): common problems and how to contact support
+
+## Guides
+
+- [Year / Make / Model Parts Finder](https://docs.search.papathemes.com/guides/bigcommerce-year-make-model-search/): CSV format, daily Source URL import, storefront setup
+- [Pin, Boost, Bury and Hide Products](https://docs.search.papathemes.com/guides/bigcommerce-merchandising-pin-boost-hide/): control search and category results with merchandising rules
+- [Schedule Black Friday Merchandising](https://docs.search.papathemes.com/guides/black-friday-search-merchandising/): schedule boost and pin rules for sale periods
+- [AI Shopping Assistant for BigCommerce](https://docs.search.papathemes.com/guides/bigcommerce-ai-shopping-assistant/): add an Ask AI chat to the search box
+
+## Optional
+
+- [Changelog](https://docs.search.papathemes.com/changelog/): release notes
