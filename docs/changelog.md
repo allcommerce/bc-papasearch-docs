@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-16
+
+### Fixed
+
+- **Cleaner search suggestions.** Suggestions taken from product text written as a list no longer show the list's commas — for example **Kenworth 1:64 Scale** instead of **Kenworth, 1:64 Scale**. Commas inside numbers such as **1,150** stay.
+
 ## [1.21.0] - 2026-12-16
 
 ### Added
