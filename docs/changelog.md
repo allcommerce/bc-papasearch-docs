@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-16
+
+### Added
+
+- **Search results header with removable tags.** Turn on **Settings → Products → Layout → Show search results header** to show a breadcrumb, the search term, the number of results and one tag per active filter above the results — for example **Search: kenworth ×** and **Brands: Diecast Masters ×**. Shoppers remove a single filter, or the search term itself, with its **×**, or everything with **Clear All**. It is off by default.
+- **Products per row on desktop and tablet.** Choose **Settings → Products → Layout → Products per row on desktop** (Auto, 2–5) and **on tablet** (Auto, 1–3) to set how many products each row of search, category and brand results shows. **Auto** keeps today's layout. Themes from PapaThemes keep their own column setting on category pages.
+
+### Improved
+
+- **Suggestions keep your product wording.** Search suggestions now show keywords the way they are written in your catalog — for example **Kenworth 1:64** instead of **kenworth 1 64**. Existing stores get this after their keywords are refreshed.
+- **Deleted suggestions stay deleted.** Keywords you delete from search suggestions no longer come back when your products are synced again.
+
+### Fixed
+
+- **Pre-order products say "Pre-Order Now".** Products set to pre-order in BigCommerce now show **Pre-Order Now** instead of **Add to Cart** in search results, like your theme does.
+- **Header and footer stay visible on more themes.** On themes that place the header and footer inside the page's main area, PapaSearch no longer hides parts of them on the search page.
+- **Search pages opened from Page Builder show results.** Links that carry Page Builder's preview parameters no longer return "No products found".
+- **Safer search suggestions.** Suggestion text is always shown as plain text.
+
 ## [1.20.1] - 2026-12-09
 
 ### Fixed
