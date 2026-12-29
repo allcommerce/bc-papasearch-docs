@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.21.2] - 2026-12-29
+
+### Fixed
+
+- **Search stays responsive during temporary slowdowns.** When one of the services behind search is briefly slow, search, filters and suggestions now answer within a few seconds instead of waiting up to 30 seconds and showing an error.
+
 ## [1.21.1] - 2026-12-16
 
 ### Fixed
