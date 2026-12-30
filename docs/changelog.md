@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.21.3] - 2026-12-30
+
+### Improved
+
+- **Search keeps showing results during brief outages.** If the search engine is briefly unavailable, for example while it restarts, shoppers now see the most recent results for their search and filters instead of an empty page or an error. Prices stay hidden from guests when that setting is on.
+
 ## [1.21.2] - 2026-12-29
 
 ### Fixed
